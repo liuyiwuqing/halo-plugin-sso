@@ -800,7 +800,9 @@ onMounted(async () => {
             <h2>接入站</h2>
             <p>中心站信任的 Halo 站点。</p>
           </div>
-          <VButton size="sm" type="secondary" :loading="loading" @click="loadClients">刷新</VButton>
+          <VButton size="sm" color="neutral" variant="solid" :loading="loading" @click="loadClients"
+            >刷新</VButton
+          >
         </div>
 
         <VLoading v-if="loading" />
@@ -828,10 +830,12 @@ onMounted(async () => {
               <span v-for="issue in getClientIssues(client)" :key="issue">{{ issue }}</span>
             </div>
             <div class="sso-admin-client__actions">
-              <VButton size="sm" type="secondary" @click="editClient(client)">编辑</VButton>
+              <VButton size="sm" color="neutral" variant="solid" @click="editClient(client)"
+                >编辑</VButton
+              >
               <VButton
                 size="sm"
-                :type="client.enabled === false ? 'primary' : 'danger'"
+                :color="client.enabled === false ? 'primary' : 'danger'"
                 :disabled="savingClient"
                 @click="toggleClient(client)"
               >
@@ -839,7 +843,7 @@ onMounted(async () => {
               </VButton>
               <VButton
                 size="sm"
-                type="danger"
+                color="danger"
                 :disabled="savingClient"
                 @click="deleteClient(client)"
               >
@@ -960,7 +964,8 @@ onMounted(async () => {
             </button>
             <VButton
               v-if="editingClientId"
-              type="secondary"
+              color="neutral"
+              variant="solid"
               :disabled="savingClient"
               @click="resetClientForm"
             >
@@ -994,7 +999,8 @@ onMounted(async () => {
           </div>
           <VButton
             size="sm"
-            type="secondary"
+            color="neutral"
+            variant="solid"
             :loading="roleMappingsLoading || roleMappingOptionsLoading"
             @click="refreshRoleMappingArea"
           >
@@ -1033,7 +1039,9 @@ onMounted(async () => {
             </div>
             <div class="sso-admin-role__meta">
               <span>排序 {{ mapping.sort ?? 0 }}</span>
-              <VButton size="sm" type="secondary" @click="editRoleMapping(mapping)">编辑</VButton>
+              <VButton size="sm" color="neutral" variant="solid" @click="editRoleMapping(mapping)"
+                >编辑</VButton
+              >
             </div>
           </div>
         </div>
@@ -1112,7 +1120,8 @@ onMounted(async () => {
             </button>
             <VButton
               v-if="editingRoleMappingCenterRole"
-              type="secondary"
+              color="neutral"
+              variant="solid"
               :disabled="savingRoleMapping"
               @click="resetRoleMappingForm"
             >
@@ -1135,7 +1144,8 @@ onMounted(async () => {
           </div>
           <VButton
             size="sm"
-            type="secondary"
+            color="neutral"
+            variant="solid"
             :loading="userBindingsLoading"
             @click="loadUserBindings"
           >
@@ -1180,7 +1190,8 @@ onMounted(async () => {
           </div>
           <VButton
             size="sm"
-            type="secondary"
+            color="neutral"
+            variant="solid"
             :loading="
               auditLogsLoading ||
               auditFailureSummariesLoading ||
@@ -1225,7 +1236,8 @@ onMounted(async () => {
             </button>
             <VButton
               size="sm"
-              type="secondary"
+              color="neutral"
+              variant="solid"
               :disabled="!hasAuditFilters || auditLogsLoading"
               @click="resetAuditFilters"
             >
@@ -1329,7 +1341,8 @@ onMounted(async () => {
           <div class="sso-admin-audit-cleanup__actions">
             <VButton
               size="sm"
-              type="secondary"
+              color="neutral"
+              variant="solid"
               :loading="auditCleanupLoading"
               @click="previewAuditCleanup"
             >
@@ -1337,7 +1350,7 @@ onMounted(async () => {
             </VButton>
             <VButton
               size="sm"
-              type="danger"
+              color="danger"
               :loading="auditCleanupLoading"
               :disabled="!auditCleanupPreview?.matched"
               @click="cleanupAuditLogs"
@@ -1384,7 +1397,8 @@ onMounted(async () => {
             <div>
               <VButton
                 size="sm"
-                type="secondary"
+                color="neutral"
+                variant="solid"
                 :disabled="auditLogFilters.page <= 1 || auditLogsLoading"
                 @click="previousAuditPage"
               >
@@ -1392,7 +1406,8 @@ onMounted(async () => {
               </VButton>
               <VButton
                 size="sm"
-                type="secondary"
+                color="neutral"
+                variant="solid"
                 :disabled="auditLogFilters.page >= auditLogTotalPages || auditLogsLoading"
                 @click="nextAuditPage"
               >
@@ -1410,8 +1425,8 @@ onMounted(async () => {
 .sso-admin-shell {
   min-height: 100%;
   padding: 24px;
-  background: #f6f7f9;
-  color: #111827;
+  background: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground);
 }
 
 .sso-admin-shell__header {
@@ -1433,7 +1448,7 @@ onMounted(async () => {
   margin: 0;
   font-size: 12px;
   line-height: 18px;
-  color: #64748b;
+  color: var(--ui-color-foreground-muted);
 }
 
 .sso-admin-stats {
@@ -1444,10 +1459,10 @@ onMounted(async () => {
   span {
     min-height: 28px;
     padding: 5px 10px;
-    border: 1px solid #dbe3ea;
+    border: 1px solid var(--ui-color-surface-fill);
     border-radius: 6px;
-    background: #fff;
-    color: #334155;
+    background: var(--ui-color-surface);
+    color: var(--ui-color-foreground-secondary);
     font-size: 12px;
     font-weight: 600;
   }
@@ -1459,21 +1474,21 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 12px;
-  border: 1px solid #dbe3ea;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 8px;
-  background: #fff;
+  background: var(--ui-color-surface);
   padding: 14px 16px;
 
   strong {
     display: block;
-    color: #0f172a;
+    color: var(--ui-color-foreground);
     font-size: 15px;
     line-height: 22px;
   }
 
   p {
     margin: 2px 0 0;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 13px;
     line-height: 20px;
   }
@@ -1482,21 +1497,21 @@ onMounted(async () => {
 .sso-admin-mode-strip__label {
   display: block;
   margin-bottom: 2px;
-  color: #64748b;
+  color: var(--ui-color-foreground-muted);
   font-size: 12px;
   line-height: 18px;
 }
 
 .sso-admin-mode-strip__error {
-  color: #b91c1c !important;
+  color: var(--ui-color-danger) !important;
 }
 
 .sso-admin-mode-badge {
   flex: 0 0 auto;
   min-width: 96px;
   border-radius: 999px;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: color-mix(in oklab, var(--ui-color-primary) 12%, transparent);
+  color: var(--ui-color-primary);
   font-size: 12px;
   font-weight: 700;
   line-height: 26px;
@@ -1504,8 +1519,8 @@ onMounted(async () => {
 }
 
 .sso-admin-mode-badge.is-client {
-  background: #ecfdf5;
-  color: #047857;
+  background: color-mix(in oklab, var(--ui-color-success) 12%, transparent);
+  color: var(--ui-color-success);
 }
 
 .sso-admin-tabs {
@@ -1519,10 +1534,10 @@ onMounted(async () => {
   display: grid;
   gap: 2px;
   min-width: 180px;
-  border: 1px solid #dbe3ea;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 8px;
-  background: #fff;
-  color: #334155;
+  background: var(--ui-color-surface);
+  color: var(--ui-color-foreground-secondary);
   cursor: pointer;
   padding: 10px 12px;
   text-align: left;
@@ -1537,19 +1552,19 @@ onMounted(async () => {
   }
 
   span {
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 12px;
     line-height: 18px;
   }
 
   &:hover {
-    border-color: #94a3b8;
+    border-color: var(--ui-color-foreground-subtle);
   }
 
   &.is-active {
-    border-color: #14b8a6;
-    background: #f0fdfa;
-    color: #0f766e;
+    border-color: var(--ui-color-success);
+    background: color-mix(in oklab, var(--ui-color-success) 8%, transparent);
+    color: var(--ui-color-success);
   }
 }
 
@@ -1574,9 +1589,9 @@ onMounted(async () => {
 }
 
 .sso-admin-panel {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 8px;
-  background: #fff;
+  background: var(--ui-color-surface);
   padding: 18px;
 }
 
@@ -1600,7 +1615,7 @@ onMounted(async () => {
 
   p {
     margin: 4px 0 0;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 13px;
     line-height: 20px;
   }
@@ -1631,7 +1646,7 @@ onMounted(async () => {
   }
 
   span {
-    color: #334155;
+    color: var(--ui-color-foreground-secondary);
     font-size: 12px;
     font-weight: 700;
     line-height: 18px;
@@ -1642,11 +1657,11 @@ onMounted(async () => {
     width: 100%;
     box-sizing: border-box;
     min-height: 36px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--ui-color-border-strong);
     border-radius: 6px;
     padding: 7px 10px;
-    background: #fff;
-    color: #0f172a;
+    background: var(--ui-color-surface);
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
     outline: none;
@@ -1664,14 +1679,14 @@ onMounted(async () => {
   display: grid;
   gap: 10px;
   margin-bottom: 12px;
-  border: 1px solid #fee2e2;
+  border: 1px solid color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
   border-radius: 8px;
   padding: 12px;
-  background: #fff7f7;
+  background: color-mix(in oklab, var(--ui-color-danger) 8%, transparent);
 
   p {
     margin: 0;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 13px;
     line-height: 20px;
   }
@@ -1687,13 +1702,13 @@ onMounted(async () => {
 
 .sso-admin-failure-summary__header {
   strong {
-    color: #7f1d1d;
+    color: var(--ui-color-danger);
     font-size: 13px;
     line-height: 20px;
   }
 
   span {
-    color: #991b1b;
+    color: var(--ui-color-danger);
     font-size: 12px;
     font-weight: 700;
     line-height: 18px;
@@ -1706,12 +1721,12 @@ onMounted(async () => {
 }
 
 .sso-admin-failure-summary__item {
-  border-top: 1px solid #fecaca;
+  border-top: 1px solid color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
   padding-top: 8px;
 
   strong {
     display: block;
-    color: #111827;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
   }
@@ -1719,14 +1734,14 @@ onMounted(async () => {
   div > span {
     display: block;
     margin-top: 2px;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 12px;
     line-height: 18px;
   }
 
   > span {
     min-width: 44px;
-    color: #991b1b;
+    color: var(--ui-color-danger);
     font-size: 12px;
     font-weight: 700;
     line-height: 18px;
@@ -1738,10 +1753,10 @@ onMounted(async () => {
   display: grid;
   gap: 10px;
   margin-bottom: 12px;
-  border: 1px solid #dbe3ea;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 8px;
   padding: 12px;
-  background: #f8fafc;
+  background: var(--ui-color-surface-subtle);
 }
 
 .sso-admin-audit-cleanup__header {
@@ -1752,7 +1767,7 @@ onMounted(async () => {
 
   strong {
     display: block;
-    color: #111827;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
   }
@@ -1760,7 +1775,7 @@ onMounted(async () => {
   div > span,
   label > span {
     display: block;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 12px;
     line-height: 18px;
   }
@@ -1775,11 +1790,11 @@ onMounted(async () => {
     width: 100%;
     box-sizing: border-box;
     min-height: 34px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--ui-color-border-strong);
     border-radius: 6px;
     padding: 6px 9px;
-    background: #fff;
-    color: #0f172a;
+    background: var(--ui-color-surface);
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
     outline: none;
@@ -1794,8 +1809,8 @@ onMounted(async () => {
   span {
     border-radius: 6px;
     padding: 4px 8px;
-    background: #eef2f7;
-    color: #334155;
+    background: var(--ui-color-surface-muted);
+    color: var(--ui-color-foreground-secondary);
     font-size: 12px;
     font-weight: 700;
     line-height: 18px;
@@ -1807,9 +1822,9 @@ onMounted(async () => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ui-color-surface-fill);
   padding-top: 10px;
-  color: #475569;
+  color: var(--ui-color-foreground-secondary);
   font-size: 12px;
   line-height: 18px;
 
@@ -1821,25 +1836,25 @@ onMounted(async () => {
   }
 
   strong {
-    color: #111827;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
   }
 
   > span {
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
   }
 }
 
 .sso-admin-audit-cleanup__records {
   display: grid;
   gap: 8px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ui-color-surface-fill);
   padding-top: 10px;
 
   p {
     margin: 0;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 12px;
     line-height: 18px;
   }
@@ -1855,13 +1870,13 @@ onMounted(async () => {
 
 .sso-admin-audit-cleanup__records-header {
   strong {
-    color: #111827;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
   }
 
   span {
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 12px;
     font-weight: 700;
     line-height: 18px;
@@ -1875,7 +1890,7 @@ onMounted(async () => {
 
 .sso-admin-audit-cleanup__record {
   border-radius: 6px;
-  background: #fff;
+  background: var(--ui-color-surface);
   padding: 8px 10px;
 
   > div {
@@ -1886,13 +1901,13 @@ onMounted(async () => {
   }
 
   strong {
-    color: #111827;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
   }
 
   span {
-    color: #475569;
+    color: var(--ui-color-foreground-secondary);
     font-size: 12px;
     line-height: 18px;
   }
@@ -1908,10 +1923,10 @@ onMounted(async () => {
 .sso-admin-client {
   display: grid;
   gap: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 8px;
   padding: 14px;
-  background: #fbfdff;
+  background: var(--ui-color-surface-subtle);
 }
 
 .sso-admin-role,
@@ -1919,10 +1934,10 @@ onMounted(async () => {
 .sso-admin-audit {
   display: grid;
   gap: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 8px;
   padding: 14px;
-  background: #fbfdff;
+  background: var(--ui-color-surface-subtle);
 }
 
 .sso-admin-client__main,
@@ -1946,7 +1961,7 @@ onMounted(async () => {
   }
 
   span {
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 12px;
   }
@@ -1964,7 +1979,7 @@ onMounted(async () => {
   > div > span {
     display: block;
     margin-top: 2px;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 13px;
     line-height: 20px;
   }
@@ -1978,7 +1993,7 @@ onMounted(async () => {
 }
 
 .sso-admin-role__arrow {
-  color: #64748b;
+  color: var(--ui-color-foreground-muted);
   font-size: 12px;
   font-weight: 600;
 }
@@ -1993,8 +2008,8 @@ onMounted(async () => {
     max-width: 180px;
     padding: 2px 6px;
     border-radius: 6px;
-    background: #eef2f7;
-    color: #334155;
+    background: var(--ui-color-surface-muted);
+    color: var(--ui-color-foreground-secondary);
     font-size: 12px;
     line-height: 18px;
     overflow-wrap: anywhere;
@@ -2007,8 +2022,8 @@ onMounted(async () => {
     max-width: 220px;
     padding: 4px 6px;
     border-radius: 6px;
-    background: #eef2f7;
-    color: #334155;
+    background: var(--ui-color-surface-muted);
+    color: var(--ui-color-foreground-secondary);
     font-size: 12px;
     line-height: 18px;
     overflow-wrap: anywhere;
@@ -2016,7 +2031,7 @@ onMounted(async () => {
 }
 
 .sso-admin-client__meta {
-  color: #475569;
+  color: var(--ui-color-foreground-secondary);
   font-size: 13px;
   line-height: 20px;
 }
@@ -2031,7 +2046,7 @@ onMounted(async () => {
 .sso-admin-role__meta,
 .sso-admin-user__meta,
 .sso-admin-audit__meta {
-  color: #475569;
+  color: var(--ui-color-foreground-secondary);
   font-size: 13px;
   line-height: 20px;
   flex-wrap: wrap;
@@ -2040,8 +2055,8 @@ onMounted(async () => {
 .sso-admin-badge {
   min-width: 44px;
   border-radius: 999px;
-  background: #dcfce7;
-  color: #166534;
+  background: color-mix(in oklab, var(--ui-color-success) 12%, transparent);
+  color: var(--ui-color-success);
   text-align: center;
   font-size: 12px;
   font-weight: 700;
@@ -2049,13 +2064,13 @@ onMounted(async () => {
 }
 
 .sso-admin-badge.is-disabled {
-  background: #f1f5f9;
-  color: #64748b;
+  background: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground-muted);
 }
 
 .sso-admin-badge.is-error {
-  background: #fee2e2;
-  color: #991b1b;
+  background: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
+  color: var(--ui-color-danger);
 }
 
 .sso-admin-client__uris {
@@ -2065,8 +2080,8 @@ onMounted(async () => {
   code {
     padding: 7px 9px;
     border-radius: 6px;
-    background: #eef2f7;
-    color: #0f172a;
+    background: var(--ui-color-surface-muted);
+    color: var(--ui-color-foreground);
     font-size: 12px;
     line-height: 18px;
     overflow-wrap: anywhere;
@@ -2079,7 +2094,7 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 12px;
   margin-top: 12px;
-  color: #475569;
+  color: var(--ui-color-foreground-secondary);
   font-size: 13px;
   line-height: 20px;
 
@@ -2096,11 +2111,11 @@ onMounted(async () => {
   flex-wrap: wrap;
 
   span {
-    border: 1px solid #fed7aa;
+    border: 1px solid color-mix(in oklab, var(--ui-color-warning) 12%, transparent);
     border-radius: 6px;
     padding: 4px 8px;
-    background: #fff7ed;
-    color: #9a3412;
+    background: color-mix(in oklab, var(--ui-color-warning) 12%, transparent);
+    color: var(--ui-color-warning);
     font-size: 12px;
     line-height: 18px;
     font-weight: 600;
@@ -2117,7 +2132,7 @@ onMounted(async () => {
   }
 
   span {
-    color: #334155;
+    color: var(--ui-color-foreground-secondary);
     font-size: 13px;
     font-weight: 600;
     line-height: 20px;
@@ -2128,10 +2143,10 @@ onMounted(async () => {
   select {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--ui-color-border-strong);
     border-radius: 6px;
     padding: 8px 10px;
-    color: #0f172a;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
     outline: none;
@@ -2139,8 +2154,8 @@ onMounted(async () => {
 
   input:disabled,
   select:disabled {
-    background: #f1f5f9;
-    color: #64748b;
+    background: var(--ui-color-surface-muted);
+    color: var(--ui-color-foreground-muted);
     cursor: not-allowed;
   }
 
@@ -2150,24 +2165,24 @@ onMounted(async () => {
 }
 
 .sso-admin-field-hint {
-  color: #64748b;
+  color: var(--ui-color-foreground-muted);
   font-size: 12px;
   line-height: 18px;
 
   &.is-error {
-    color: #b91c1c;
+    color: var(--ui-color-danger);
   }
 }
 
 .sso-admin-callback-helper {
   display: grid;
   gap: 8px;
-  border-left: 3px solid #14b8a6;
+  border-left: 3px solid var(--ui-color-success);
   padding: 2px 0 2px 12px;
 
   strong {
     display: block;
-    color: #0f172a;
+    color: var(--ui-color-foreground);
     font-size: 13px;
     line-height: 20px;
   }
@@ -2175,16 +2190,16 @@ onMounted(async () => {
   span,
   p {
     margin: 0;
-    color: #64748b;
+    color: var(--ui-color-foreground-muted);
     font-size: 12px;
     line-height: 18px;
   }
 
   code {
     border-radius: 6px;
-    background: #eef2f7;
+    background: var(--ui-color-surface-muted);
     padding: 7px 9px;
-    color: #0f172a;
+    color: var(--ui-color-foreground);
     font-size: 12px;
     line-height: 18px;
     overflow-wrap: anywhere;
@@ -2210,10 +2225,10 @@ onMounted(async () => {
 .sso-admin-link-button {
   width: fit-content;
   min-height: 30px;
-  border: 1px solid #99f6e4;
+  border: 1px solid color-mix(in oklab, var(--ui-color-success) 30%, transparent);
   border-radius: 6px;
-  background: #f0fdfa;
-  color: #0f766e;
+  background: color-mix(in oklab, var(--ui-color-success) 8%, transparent);
+  color: var(--ui-color-success);
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
@@ -2225,16 +2240,16 @@ onMounted(async () => {
     color 0.15s ease;
 
   &:disabled {
-    border-color: #e2e8f0;
-    background: #f8fafc;
-    color: #94a3b8;
+    border-color: var(--ui-color-surface-fill);
+    background: var(--ui-color-surface-subtle);
+    color: var(--ui-color-foreground-subtle);
     cursor: not-allowed;
   }
 
   &:not(:disabled):hover {
-    border-color: #5eead4;
-    background: #ccfbf1;
-    color: #115e59;
+    border-color: color-mix(in oklab, var(--ui-color-success) 30%, transparent);
+    background: color-mix(in oklab, var(--ui-color-success) 14%, transparent);
+    color: var(--ui-color-success);
   }
 }
 
@@ -2277,12 +2292,12 @@ onMounted(async () => {
   }
 
   &.is-primary {
-    background: #14b8a6;
-    color: #fff;
+    background: var(--ui-color-success);
+    color: var(--ui-color-success-foreground);
   }
 
   &.is-primary:not(:disabled):hover {
-    background: #0d9488;
+    background: color-mix(in oklab, var(--ui-color-success) 85%, black);
   }
 }
 
@@ -2297,10 +2312,10 @@ onMounted(async () => {
   display: grid;
   gap: 8px;
   margin-top: 16px;
-  border: 1px solid #bae6fd;
+  border: 1px solid color-mix(in oklab, var(--ui-color-primary) 30%, transparent);
   border-radius: 8px;
   padding: 12px;
-  background: #f0f9ff;
+  background: color-mix(in oklab, var(--ui-color-primary) 8%, transparent);
 
   .sso-admin-secret__item {
     display: grid;
@@ -2308,13 +2323,13 @@ onMounted(async () => {
   }
 
   span {
-    color: #075985;
+    color: var(--ui-color-primary);
     font-size: 12px;
     font-weight: 700;
   }
 
   code {
-    color: #0f172a;
+    color: var(--ui-color-foreground);
     font-size: 12px;
     line-height: 18px;
     overflow-wrap: anywhere;

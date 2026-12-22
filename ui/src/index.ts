@@ -1,6 +1,7 @@
 import { definePlugin } from '@halo-dev/ui-shared'
 import SsoConnectIcon from '~icons/ri/shield-keyhole-line'
 import { markRaw } from 'vue'
+import SsoConsole from './views/SsoConsole.vue'
 
 export default definePlugin({
   components: {},
@@ -10,7 +11,7 @@ export default definePlugin({
       route: {
         path: '/sso',
         name: 'SsoConsole',
-        component: () => import('./views/SsoConsole.vue'),
+        component: SsoConsole,
         meta: {
           title: '统一身份认证',
           searchable: true,
