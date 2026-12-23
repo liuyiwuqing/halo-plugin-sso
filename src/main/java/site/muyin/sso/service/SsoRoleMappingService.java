@@ -15,5 +15,7 @@ public interface SsoRoleMappingService {
 
     Mono<SsoRoleMapping> updateWithRX(SsoRoleMapping mapping);
 
+    Mono<SsoRoleMapping> deleteWithRX(String centerRole);
+
     Mono<Set<String>> resolveLocalRoles(Set<String> centerRoles, String defaultRole);
 }

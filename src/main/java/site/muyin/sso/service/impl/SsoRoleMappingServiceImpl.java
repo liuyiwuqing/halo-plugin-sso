@@ -58,6 +58,14 @@ public class SsoRoleMappingServiceImpl implements SsoRoleMappingService {
     }
 
     @Override
+    public Mono<SsoRoleMapping> deleteWithRX(String centerRole) {
+        requireText(centerRole, "centerRole");
+        return getByCenterRoleWithRX(centerRole)
+            .flatMap(existing -> reactiveExtensionClient.delete(existing)
+                .map(deleted -> objectMapper.convertValue(deleted, SsoRoleMapping.class)));
+    }
+
+    @Override
     public Mono<Set<String>> resolveLocalRoles(Set<String> centerRoles, String defaultRole) {
         var normalizedCenterRoles = normalizeRoles(centerRoles);
         var fallbackRole = normalizeRole(defaultRole);
