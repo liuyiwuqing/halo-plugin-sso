@@ -32,4 +32,10 @@ SSO 插件贡献 14 个 MCP Tools：8 个查询工具、6 个写入工具，覆�
 - `list_sso_audit_logs` 支持 `outcome`（success/failure）、`clientId`、`keyword`、`page`、`size`（1-100）。
 - `cleanup_sso_audit_logs` 的 `dryRun` 默认 `true`，仅预览；设为 `false` 才真正删除，并记录清理状态与历史。
 - 输出为显式白名单字段，不返回 Extension metadata 与密钥哈希。
-- 错误统一返回结构化的 `INVALID_ARGUMENT`、`NOT_FOUND`、`CONFLICT`、`TOOL_TIMEOUT`、`INTERNAL`。
+- 错误统一返回结构化的 `INVALID_ARGUMENT`、`NOT_FOUND`、`CONFLICT`、`FORBIDDEN`、`TOOL_TIMEOUT`、`INTERNAL`。
+
+## 验证
+
+```bash
+./gradlew test --tests 'site.muyin.sso.*' -x processResources -x processUiResources
+```
